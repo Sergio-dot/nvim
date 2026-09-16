@@ -11,6 +11,14 @@ return {
 			mode = "n",
 			desc = "Format buffer",
 		},
+		{
+			"<leader>cf",
+			function()
+				require("conform").format({ async = true, lsp_fallback = true })
+			end,
+			mode = "v",
+			desc = "Format selection",
+		},
 	},
 	opts = {
 		formatters_by_ft = {

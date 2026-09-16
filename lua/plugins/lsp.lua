@@ -28,8 +28,16 @@ return {
 			------------------------------------------------------------------
 			vim.lsp.config("gopls", {
 				capabilities = capabilities,
+				root_dir = function(bufnr, on_dir)
+					local fname = vim.api.nvim_buf_get_name(bufnr)
+					local root = vim.fs.root(fname, "go.work")
+						or vim.fs.root(fname, "go.mod")
+						or vim.fs.root(fname, ".git")
+					on_dir(root)
+				end,
 				settings = {
 					gopls = {
+						["ui.vulncheck"] = "off",
 						analyses = {
 							unusedparams = true,
 						},
