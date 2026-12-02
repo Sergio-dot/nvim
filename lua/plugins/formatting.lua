@@ -34,6 +34,9 @@ return {
 			yaml = { "prettier" },
 			sh = { "shfmt" },
 			bash = { "shfmt" },
+			terraform = { "terraform_fmt" },
+			["terraform-vars"] = { "terraform_fmt" },
+			hcl = { "terraform_fmt" },
 		},
 		format_on_save = function(bufnr)
 			if vim.bo[bufnr].filetype == "json" then

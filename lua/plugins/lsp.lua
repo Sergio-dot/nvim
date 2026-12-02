@@ -228,6 +228,24 @@ return {
 
 			vim.lsp.enable("bashls")
 
+			------------------------------------------------------------------
+			-- Terraform (terraformls + tflint)
+			------------------------------------------------------------------
+			vim.lsp.config("terraformls", {
+				capabilities = capabilities,
+				filetypes = { "terraform", "terraform-vars" },
+				root_markers = { ".terraform", ".terraform.lock.hcl", ".git" },
+			})
+
+			vim.lsp.enable("terraformls")
+
+			vim.lsp.config("tflint", {
+				capabilities = capabilities,
+				root_markers = { ".tflint.hcl", ".terraform", ".git" },
+			})
+
+			vim.lsp.enable("tflint")
+
 			-- END
 		end,
 	},

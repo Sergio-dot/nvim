@@ -15,6 +15,8 @@ return {
 				"emmet_language_server",
 				"tailwindcss",
 				"bashls",
+				"terraformls",
+				"tflint",
 			},
 		},
 	},
