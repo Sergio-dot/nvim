@@ -27,12 +27,6 @@ local function refresh_git()
   end)
 end
 
--- Refresh on git-related plugin events
-vim.api.nvim_create_autocmd("User", {
-  pattern = "FugitiveChanged",
-  callback = refresh_git,
-})
-
 -- Refresh when returning to Neovim or switching buffers
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "VimResume" }, {
   callback = function()

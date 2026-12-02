@@ -2,26 +2,12 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
-			"SmiteshP/nvim-navic",
 			"b0o/SchemaStore.nvim",
 		},
 		config = function()
 			-- capabilities (cmp integration)
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
-
-			-- Breadcrumbs (navic) attachment
-			local navic_ok, navic = pcall(require, "nvim-navic")
-			if navic_ok then
-				vim.api.nvim_create_autocmd("LspAttach", {
-					callback = function(args)
-						local client = vim.lsp.get_client_by_id(args.data.client_id)
-						if client and client.server_capabilities.documentSymbolProvider then
-							navic.attach(client, args.buf)
-						end
-					end,
-				})
-			end
 
 			------------------------------------------------------------------
 			-- Go (gopls)
@@ -102,131 +88,19 @@ return {
 			vim.lsp.enable("yamlls")
 
 			------------------------------------------------------------------
-			-- TypeScript/JavaScript (vtsls)
+			-- JSON (jsonls)
 			------------------------------------------------------------------
-			vim.lsp.config("vtsls", {
+			vim.lsp.config("jsonls", {
 				capabilities = capabilities,
 				settings = {
-					typescript = {
-						updateImportsOnFileMove = { enabled = "always" },
-						suggest = {
-							completeFunctionCalls = false,
-						},
-						preferences = {
-							jsxAttributeCompletionStyle = "auto",
-							includePackageJsonAutoImports = "always",
-						},
-						inlayHints = {
-							parameterNames = { enabled = "literals" },
-							parameterTypes = { enabled = true },
-							variableTypes = { enabled = true },
-							propertyDeclarationTypes = { enabled = true },
-							functionLikeReturnTypes = { enabled = true },
-							enumMemberValues = { enabled = true },
-						},
+					json = {
+						schemas = require("schemastore").json.schemas(),
+						validate = { enable = true },
 					},
 				},
 			})
 
-			vim.lsp.enable("vtsls")
-
-			------------------------------------------------------------------
-			-- ESLint (eslint)
-			------------------------------------------------------------------
-			vim.lsp.config("eslint", {
-				capabilities = capabilities,
-				settings = {
-					workingDirectories = { mode = "auto" },
-				},
-			})
-
-			vim.lsp.enable("eslint")
-
-			------------------------------------------------------------------
-			-- Emmet (emmet_language_server)
-			------------------------------------------------------------------
-			vim.lsp.config("emmet_language_server", {
-				capabilities = capabilities,
-				filetypes = {
-					"css",
-					"eruby",
-					"html",
-					"javascript",
-					"javascriptreact",
-					"less",
-					"sass",
-					"scss",
-					"pug",
-					"typescriptreact",
-				},
-			})
-
-			vim.lsp.enable("emmet_language_server")
-
-			------------------------------------------------------------------
-			-- Tailwind CSS (tailwindcss)
-			------------------------------------------------------------------
-			vim.lsp.config("tailwindcss", {
-				capabilities = capabilities,
-				filetypes = {
-					"aspnetcorerazor",
-					"astro",
-					"astro-markdown",
-					"blade",
-					"clojure",
-					"django-html",
-					"htmldjango",
-					"edge",
-					"eelixir",
-					"elixir",
-					"ejs",
-					"erb",
-					"handlebars",
-					"hbs",
-					"hipe",
-					"html",
-					"html-eex",
-					"heex",
-					"jade",
-					"leaf",
-					"liquid",
-					"markdown",
-					"mdx",
-					"mustache",
-					"njk",
-					"nunjucks",
-					"php",
-					"razor",
-					"slim",
-					"twig",
-					"css",
-					"less",
-					"postcss",
-					"sass",
-					"scss",
-					"stylus",
-					"sugarss",
-					"javascript",
-					"javascriptreact",
-					"reason",
-					"rescript",
-					"typescript",
-					"typescriptreact",
-					"vue",
-					"svelte",
-				},
-			})
-
-			vim.lsp.enable("tailwindcss")
-
-			------------------------------------------------------------------
-			-- Bash (bashls)
-			------------------------------------------------------------------
-			vim.lsp.config("bashls", {
-				capabilities = capabilities,
-			})
-
-			vim.lsp.enable("bashls")
+			vim.lsp.enable("jsonls")
 
 			------------------------------------------------------------------
 			-- Terraform (terraformls + tflint)

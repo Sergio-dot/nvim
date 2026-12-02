@@ -10,10 +10,6 @@ return {
 			"saadparwaiz1/cmp_luasnip",
 			"rafamadriz/friendly-snippets",
 			"windwp/nvim-autopairs",
-			{
-				"roobert/tailwindcss-colorizer-cmp.nvim",
-				config = true,
-			},
 		},
 		config = function()
 			local cmp = require("cmp")
@@ -31,9 +27,6 @@ return {
 					keyword_length = 1,
 				},
 				preselect = cmp.PreselectMode.None,
-				formatting = {
-					format = require("tailwindcss-colorizer-cmp").formatter,
-				},
 				snippet = {
 					expand = function(args)
 						luasnip.lsp_expand(args.body)

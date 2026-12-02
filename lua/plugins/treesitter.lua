@@ -20,27 +20,7 @@ return {
 		-- Enable highlighting via Neovim's built-in Treesitter API
 		-- This is required on the 'main' branch rewrite
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = {
-				"go",
-				"gowork",
-				"gomod",
-				"lua",
-				"yaml",
-				"javascript",
-				"javascriptreact",
-				"typescript",
-				"tsx",
-				"css",
-				"scss",
-				"html",
-				"markdown",
-				"markdown_inline",
-				"bash",
-				"sh",
-				"terraform",
-				"terraform-vars",
-				"hcl",
-			},
+			pattern = { "go", "gowork", "gomod", "json", "jsonc", "yaml", "lua", "terraform", "terraform-vars", "hcl" },
 			callback = function()
 				vim.treesitter.start()
 			end,
@@ -48,7 +28,7 @@ return {
 
 		-- Enable Treesitter-based folding
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "go", "lua", "javascript", "javascriptreact", "typescript", "tsx", "html", "css", "bash", "sh", "terraform", "terraform-vars", "hcl" },
+			pattern = { "go", "json", "jsonc", "yaml", "lua", "terraform", "terraform-vars", "hcl" },
 			callback = function()
 				vim.wo.foldmethod = "expr"
 				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"

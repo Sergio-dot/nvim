@@ -4,32 +4,22 @@ return {
 		config = true,
 	},
 	{
-		"williamboman/mason-lspconfig.nvim",
-		dependencies = { "williamboman/mason.nvim" },
-		opts = {
-			ensure_installed = {
-				"gopls",
-				"lua_ls",
-				"vtsls",
-				"eslint",
-				"emmet_language_server",
-				"tailwindcss",
-				"bashls",
-				"terraformls",
-				"tflint",
-			},
-		},
-	},
-	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		dependencies = { "williamboman/mason.nvim" },
 		opts = {
 			ensure_installed = {
-				"prettier",
-				"shfmt",
-				"shellcheck",
+				-- language servers (enabled in lsp.lua)
+				"gopls",
+				"json-lsp",
+				"yaml-language-server",
+				"lua-language-server",
+				"terraform-ls",
+				"tflint",
+				-- formatters (used in formatting.lua)
 				"goimports",
 				"gofumpt",
+				"prettier",
+				"stylua",
 			},
 		},
 	},
