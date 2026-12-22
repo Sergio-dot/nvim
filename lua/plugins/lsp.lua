@@ -120,6 +120,49 @@ return {
 
 			vim.lsp.enable("tflint")
 
+			------------------------------------------------------------------
+			-- Python (pyright: types/completion, ruff: linting)
+			------------------------------------------------------------------
+			vim.lsp.config("pyright", {
+				capabilities = capabilities,
+				-- Use the project's virtualenv when there is one and none is activated
+				before_init = function(_, config)
+					if vim.env.VIRTUAL_ENV or not config.root_dir then
+						return
+					end
+					for _, name in ipairs({ ".venv", "venv" }) do
+						local python = vim.fs.joinpath(config.root_dir, name, "bin", "python")
+						if vim.fn.executable(python) == 1 then
+							config.settings.python.pythonPath = python
+							return
+						end
+					end
+				end,
+				settings = {
+					pyright = {
+						-- Handled by ruff
+						disableOrganizeImports = true,
+					},
+					python = {
+						analysis = {
+							typeCheckingMode = "standard",
+						},
+					},
+				},
+			})
+
+			vim.lsp.enable("pyright")
+
+			vim.lsp.config("ruff", {
+				capabilities = capabilities,
+				on_attach = function(client)
+					-- Leave hover to pyright
+					client.server_capabilities.hoverProvider = false
+				end,
+			})
+
+			vim.lsp.enable("ruff")
+
 			-- END
 		end,
 	},

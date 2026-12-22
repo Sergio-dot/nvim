@@ -11,8 +11,8 @@ return {
 			-- Parsers are installed in the standard data directory by default
 		})
 
-		-- Ensure HCL/Terraform parsers are present (no-op if already installed)
-		ts.install({ "hcl", "terraform" })
+		-- Ensure these parsers are present (no-op if already installed)
+		ts.install({ "hcl", "terraform", "python" })
 
 		-- .tfvars files use the terraform grammar
 		vim.treesitter.language.register("terraform", "terraform-vars")
@@ -20,7 +20,19 @@ return {
 		-- Enable highlighting via Neovim's built-in Treesitter API
 		-- This is required on the 'main' branch rewrite
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "go", "gowork", "gomod", "json", "jsonc", "yaml", "lua", "terraform", "terraform-vars", "hcl" },
+			pattern = {
+				"go",
+				"gowork",
+				"gomod",
+				"json",
+				"jsonc",
+				"yaml",
+				"lua",
+				"python",
+				"terraform",
+				"terraform-vars",
+				"hcl",
+			},
 			callback = function()
 				vim.treesitter.start()
 			end,
@@ -28,7 +40,7 @@ return {
 
 		-- Enable Treesitter-based folding
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "go", "json", "jsonc", "yaml", "lua", "terraform", "terraform-vars", "hcl" },
+			pattern = { "go", "json", "jsonc", "yaml", "lua", "python", "terraform", "terraform-vars", "hcl" },
 			callback = function()
 				vim.wo.foldmethod = "expr"
 				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"

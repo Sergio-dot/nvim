@@ -61,6 +61,7 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+require("utils.lsp_log").setup()
 require("lazy").setup("plugins")
 require("keymaps")
 require("autocmds.git")

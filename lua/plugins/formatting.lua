@@ -27,6 +27,7 @@ return {
 			json = { "prettier" },
 			yaml = { "prettier" },
 			lua = { "stylua" },
+			python = { "ruff_organize_imports", "ruff_format" },
 			terraform = { "terraform_fmt" },
 			["terraform-vars"] = { "terraform_fmt" },
 			hcl = { "terraform_fmt" },
