@@ -15,7 +15,7 @@ return {
 				"lua-language-server",
 				"terraform-ls",
 				"tflint",
-				"pyright",
+				"basedpyright",
 				"ruff", -- also the python formatter
 				-- formatters (used in formatting.lua)
 				"goimports",
